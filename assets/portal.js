@@ -19,7 +19,7 @@
   });
   window.addEventListener("storage", function (e) {
     if (e.key === "pustaka-portal-theme") {
-      root.dataset.theme = e.newValue === "light" ? "light" : "dark";
+      root.dataset.theme = e.newValue === "dark" ? "dark" : "light";
       syncTheme();
     }
   });
