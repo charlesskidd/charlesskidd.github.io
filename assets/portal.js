@@ -25,18 +25,6 @@
   });
   syncTheme();
 
-  const form = document.getElementById("quick-search");
-  const input = document.getElementById("quick-query");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const query = input.value.trim();
-    const author = e.submitter && e.submitter.value === "penulis";
-    const url = new URL(author ? "https://charlesskidd.github.io/baihe-gacha/penulis.html" : "https://charlesskidd.github.io/baihe-gacha/jelajah.html");
-    if (!author && query) url.searchParams.set("mode", "cari");
-    if (query) url.searchParams.set("q", query);
-    window.location.assign(url.href);
-  });
-
   document.querySelectorAll(".row").forEach(function (row) {
     const track = row.querySelector(".carousel");
     const buttons = row.querySelectorAll(".arrow");

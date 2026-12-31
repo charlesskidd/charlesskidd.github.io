@@ -13,8 +13,10 @@
   <script>(function(){try{if(localStorage.getItem("pustaka-portal-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').setAttribute("content","#ffffff");}}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/portal.css?v=1">
   <link rel="stylesheet" href="assets/daily.css?v=1">
-  <script src="assets/portal.js?v=1" defer></script>
+  <script src="assets/portal.js?v=704bc5b4" defer></script>
   <script src="assets/daily.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/search.css?v=bec9689d">
+  <script src="assets/search.js?v=eff05eed" defer></script>
 </head>
 <body id="atas">
   <a class="skip" href="#katalog">Langsung ke katalog</a>
@@ -54,18 +56,20 @@
           <a class="btn secondary" href="https://charlesskidd.github.io/baihe-gacha/"><span aria-hidden="true">🎲</span> Buka Baihe Gacha</a>
         </div>
         <div><a class="daily-hero-link" href="#pilihan-hari-ini">Lihat Pilihan Hari Ini <span aria-hidden="true">↓</span></a></div>
+        <div class="search-wrap">
         <form class="search" id="quick-search" role="search" action="https://charlesskidd.github.io/baihe-gacha/jelajah.html" method="get">
-          <label class="sr-only" for="quick-query">Cari judul novel, penulis, atau tautan 52shuku/JJWXC</label>
+          <label class="sr-only" for="quick-query">Cari novel, penulis, esai, buku, atau analisis teknikal</label>
           <input type="hidden" name="mode" value="cari">
           <div class="search-field">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input id="quick-query" name="q" type="search" placeholder="Cari judul, penulis, atau tempel tautan novel…" autocomplete="off" enterkeyhint="search">
+            <input id="quick-query" name="q" type="search" placeholder="Cari di semua koleksi atau tempel tautan…" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="cross-results" aria-expanded="false">
           </div>
           <div class="search-buttons">
-            <button type="submit" class="search-submit" name="tujuan" value="novel">Cari</button>
-            <button type="submit" class="author-submit" name="tujuan" value="penulis">Cari Penulis</button>
+            <button type="submit" class="search-submit">Cari</button>
           </div>
         </form>
+        <div class="cross-results" id="cross-results" role="region" aria-label="Hasil pencarian lintas situs" aria-live="polite" hidden></div>
+        </div>
       </div>
     </section>
     <div class="rows">
