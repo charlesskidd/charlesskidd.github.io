@@ -1,0 +1,59 @@
+.daily{margin:0 var(--gutter) 22px;padding:24px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at top right,rgba(229,9,20,.13),transparent 55%),var(--surface);scroll-margin-top:var(--bar)}
+.daily-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.daily-head h2{font-size:30px;line-height:1.15;letter-spacing:-.7px;font-weight:800}
+.daily-head h2::before{content:"";display:inline-block;width:5px;height:.85em;background:var(--red);margin-right:11px;border-radius:2px}
+.daily-head p{margin-top:7px;color:var(--muted);font-size:14px;line-height:1.4}
+.daily-head time{color:var(--muted);font-size:13px;white-space:nowrap}
+.daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.daily-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:18px;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);transition:transform .2s,border-color .2s,box-shadow .2s}
+.daily-card:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.daily-esai{--dc1:#9d242c;--dc2:#46151e}
+.daily-buku{--dc1:#315878;--dc2:#172d44}
+.daily-novel{--dc1:#795078;--dc2:#38223f}
+.daily-cover{position:relative;align-self:start;overflow:hidden;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 9px 11px 13px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 9%,rgba(255,255,255,.1) 13%,transparent 18%),linear-gradient(145deg,var(--dc1),var(--dc2));box-shadow:3px 5px 12px rgba(0,0,0,.25);color:#fff}
+.daily-cover::after{content:"";position:absolute;inset:5px 5px 5px 8px;border:1px solid rgba(255,255,255,.25);pointer-events:none;border-radius:2px}
+.daily-cover-top{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;opacity:.85}
+.daily-cover-title{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.15;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.daily-cover-bottom{font-size:8px;letter-spacing:1.5px;font-weight:700;opacity:.75}
+.daily-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.daily-body{min-width:0;display:flex;flex-direction:column;gap:7px}
+.daily-kind{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#ff777d}
+[data-theme="light"] .daily-kind{color:#c40712}
+.daily-title{font-size:17px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.daily-author{font-size:12px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.daily-summary{font-size:13px;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.daily-action{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700}
+.daily-status{grid-column:1/-1;color:var(--muted);font-size:14px;padding:12px 0}
+.daily-retry{border:0;background:transparent;color:var(--text);text-decoration:underline;padding:0}
+.daily-hero-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:#fff;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+@media(max-width:1100px){
+ .daily-card{grid-template-columns:1fr;gap:14px}
+ .daily-cover{width:90px}
+}
+@media(max-width:760px) and (min-width:641px){
+ .daily-grid{grid-template-columns:1fr}
+ .daily-card{grid-template-columns:100px minmax(0,1fr)}
+ .daily-cover{width:auto}
+}
+@media(max-width:640px){
+ .daily{margin:4px 12px 14px;padding:16px 12px 12px}
+ .daily-head{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:14px}
+ .daily-head h2{font-size:23px}
+ .daily-head h2::before{width:4px;margin-right:8px}
+ .daily-head p{font-size:12px;margin-top:5px}
+ .daily-head time{font-size:12px}
+ .daily-grid{grid-template-columns:1fr;gap:10px}
+ .daily-card{grid-template-columns:76px minmax(0,1fr);gap:13px;padding:12px}
+ .daily-cover{width:auto;padding:9px 6px 9px 10px;gap:5px}
+ .daily-cover-top{font-size:7px;letter-spacing:.6px}
+ .daily-cover-title{font-size:12px;line-height:1.15;-webkit-line-clamp:4}
+ .daily-cover-bottom{font-size:7px;letter-spacing:.8px}
+ .daily-body{gap:5px}
+ .daily-kind{font-size:10px}
+ .daily-title{font-size:15px}
+ .daily-author{font-size:11px}
+ .daily-summary{font-size:12px;line-height:1.5}
+ .daily-action{font-size:12px;padding-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.daily-card{transition:none}.daily-card:hover{transform:none}}
+.hero-content .search{margin-top:18px}
