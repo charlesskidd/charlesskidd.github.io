@@ -66,7 +66,62 @@
         node("span", "daily-action", type.action + " →")
       );
       card.append(cover, body);
-      fragment.append(card);
+      const group = node("div", "daily-group");
+      group.append(card);
+      const actions = node("div", "daily-links");
+      function addLink(label, href, primary) {
+        const a = node("a", "daily-link" + (primary ? " daily-link-primary" : ""), label);
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        actions.append(a);
+      }
+      addLink("Buka Tautan ↗", card.href, true);
+      const copy = node("button", "daily-link daily-copy", "Salin Tautan");
+      copy.type = "button";
+      copy.addEventListener("click", async function () {
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(card.href);
+          ok = true;
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = card.href;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+        }
+        let t = document.getElementById("daily-toast");
+        if (!t) {
+          t = node("div", "daily-toast", "");
+          t.id = "daily-toast";
+          t.setAttribute("role", "status");
+          document.body.appendChild(t);
+        }
+        t.textContent = ok ? "Tautan disalin" : "Gagal menyalin tautan";
+        t.hidden = false;
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.hidden = true; }, 2000);
+      });
+      actions.append(copy);
+      if (i === 2) {
+        const parts = String(id).split(":");
+        if (parts.length > 1 && (parts[0] === "jj" || parts[0] === "52")) {
+          addLink("Cari Kembaran ↗", "https://charlesskidd.github.io/baihe-gacha/kembaran.html?id=" + parts[0] + ":" + encodeURIComponent(parts.slice(1).join(":")), false);
+        } else if (summary) {
+          addLink("Cari Kembaran ↗", "https://charlesskidd.github.io/baihe-gacha/kembaran.html?custom=" + encodeURIComponent(summary), false);
+        }
+        if (author && !/^(tidak tercatat|unknown|anonim|-|—)$/i.test(String(author).trim())) {
+          const m = String(author).match(/[（(]([^()（）]*[\u3400-\u9fff][^()（）]*)[)）]/);
+          const q = m ? m[1].replace(/\s+/g, "") : String(author).trim();
+          addLink("Atlas Penulis ↗", "https://charlesskidd.github.io/baihe-gacha/penulis.html?q=" + encodeURIComponent(q) + "&exact=1", false);
+        }
+      }
+      group.append(actions);
+      fragment.append(group);
     });
     grid.replaceChildren(fragment);
     grid.setAttribute("aria-busy", "false");

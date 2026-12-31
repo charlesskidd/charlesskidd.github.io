@@ -57,3 +57,22 @@
 }
 @media(prefers-reduced-motion:reduce){.daily-card{transition:none}.daily-card:hover{transform:none}}
 .hero-content .search{margin-top:18px}
+
+.daily-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.daily-group>.daily-card{flex:1}
+.daily-body .daily-summary{font-size:15px;line-height:1.75;margin:0}
+.daily-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.daily-links .daily-link{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;font-weight:600;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer}
+.daily-links .daily-link-primary{background:var(--red);border-color:var(--red);color:#fff}
+.daily-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:8px;background:#222;color:#fff;border:1px solid #666;font:600 14px/1.4 sans-serif;pointer-events:none}
+.daily-toast[hidden]{display:none}
+@media(max-width:640px){
+ .daily-card{position:relative;display:block;padding:16px}
+ .daily-cover{float:left;width:64px;margin:0 12px 12px 0;padding:5px 4px}
+ .daily-cover-top,.daily-cover-bottom{display:none}
+ .daily-cover-title{font-size:10px;line-height:1.2;hyphens:auto}
+ .daily-body{display:block}
+ .daily-body>.daily-kind,.daily-body>.daily-title,.daily-body>.daily-author{display:block;margin:0 0 6px}
+ .daily-body .daily-summary{clear:both;padding-top:12px;margin-bottom:12px}
+ .daily-body .daily-action{display:block}
+}
