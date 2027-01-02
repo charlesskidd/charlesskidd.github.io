@@ -37,12 +37,12 @@
     picks.forEach(function (item, i) {
       const type = types[i];
       const id = item[0], title = item[1], author = item[2], summary = item[3];
-      const card = node("a", "daily-card daily-" + type.key);
+      const card = node("div", "daily-card daily-" + type.key);
       card.dataset.type = type.key;
       card.dataset.id = id;
-      card.href = i < 2
+      const target = item[5] || (i < 2
         ? "https://charlesskidd.github.io/esai-scroll/#" + encodeURIComponent(id)
-        : "https://charlesskidd.github.io/baihe-gacha/jelajah.html?mode=cari&q=" + encodeURIComponent(id);
+        : "https://charlesskidd.github.io/baihe-gacha/jelajah.html?mode=cari&q=" + encodeURIComponent(id));
 
       const cover = node("div", "daily-cover");
       cover.setAttribute("aria-hidden", "true");
@@ -62,8 +62,7 @@
         node("span", "daily-kind", type.label),
         node("h3", "daily-title", title),
         node("p", "daily-author", author),
-        node("p", "daily-summary", summary),
-        node("span", "daily-action", type.action + " →")
+        node("p", "daily-summary", summary)
       );
       card.append(cover, body);
       const group = node("div", "daily-group");
@@ -76,17 +75,17 @@
         a.rel = "noopener noreferrer";
         actions.append(a);
       }
-      addLink("Buka Tautan ↗", card.href, true);
+      addLink("Baca", target, true);
       const copy = node("button", "daily-link daily-copy", "Salin Tautan");
       copy.type = "button";
       copy.addEventListener("click", async function () {
         let ok = false;
         try {
-          await navigator.clipboard.writeText(card.href);
+          await navigator.clipboard.writeText(target);
           ok = true;
         } catch (_) {
           const ta = document.createElement("textarea");
-          ta.value = card.href;
+          ta.value = target;
           ta.setAttribute("readonly", "");
           ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
           document.body.appendChild(ta);
@@ -107,19 +106,6 @@
         t._timer = setTimeout(function () { t.hidden = true; }, 2000);
       });
       actions.append(copy);
-      if (i === 2) {
-        const parts = String(id).split(":");
-        if (parts.length > 1 && (parts[0] === "jj" || parts[0] === "52")) {
-          addLink("Cari Kembaran ↗", "https://charlesskidd.github.io/baihe-gacha/kembaran.html?id=" + parts[0] + ":" + encodeURIComponent(parts.slice(1).join(":")), false);
-        } else if (summary) {
-          addLink("Cari Kembaran ↗", "https://charlesskidd.github.io/baihe-gacha/kembaran.html?custom=" + encodeURIComponent(summary), false);
-        }
-        if (author && !/^(tidak tercatat|unknown|anonim|-|—)$/i.test(String(author).trim())) {
-          const m = String(author).match(/[（(]([^()（）]*[\u3400-\u9fff][^()（）]*)[)）]/);
-          const q = m ? m[1].replace(/\s+/g, "") : String(author).trim();
-          addLink("Atlas Penulis ↗", "https://charlesskidd.github.io/baihe-gacha/penulis.html?q=" + encodeURIComponent(q) + "&exact=1", false);
-        }
-      }
       group.append(actions);
       fragment.append(group);
     });
@@ -134,7 +120,7 @@
 
   async function load() {
     try {
-      const response = await fetch("data/daily-picks.json?v=1");
+      const response = await fetch("data/daily-picks.json?v=2");
       if (!response.ok) throw new Error("HTTP " + response.status);
       data = await response.json();
       if (!data || !Array.isArray(data.days) || !data.days.length) throw new Error("Data tidak valid");
