@@ -5,9 +5,8 @@
   const dateEl = document.getElementById("daily-date");
   const DAY = 86400000;
   const types = [
-    { key: "esai", label: "Esai", action: "Baca esai" },
-    { key: "buku", label: "Buku", action: "Baca buku" },
-    { key: "novel", label: "Novel GL", action: "Baca novel" }
+    { key: "novel", label: "52shuku", action: "Baca di 52shuku" },
+    { key: "jjwxc", label: "JJWXC", action: "Baca di JJWXC" }
   ];
   let data = null;
   let shown = "";
@@ -36,14 +35,12 @@
 
     picks.forEach(function (item, i) {
       const type = types[i];
-      if (!type || type.key === "esai" || /^esai-/.test(item[0])) return;
+      if (!type) return;
       const id = item[0], title = item[1], author = item[2], summary = item[3];
       const card = node("div", "daily-card daily-" + type.key);
       card.dataset.type = type.key;
       card.dataset.id = id;
-      const target = item[5] || (i < 2
-        ? "https://charlesskidd.github.io/esai-scroll/#" + encodeURIComponent(id)
-        : "https://charlesskidd.github.io/baihe-gacha/jelajah.html?mode=cari&q=" + encodeURIComponent(id));
+      const target = item[5] || ("https://charlesskidd.github.io/baihe-gacha/jelajah.html?mode=cari&q=" + encodeURIComponent(id));
 
       const cover = node("div", "daily-cover");
       cover.setAttribute("aria-hidden", "true");
@@ -76,7 +73,7 @@
         a.rel = "noopener noreferrer";
         actions.append(a);
       }
-      addLink(i === 2 ? (/jjwxc\.net/i.test(target) ? "Baca di JJWXC" : (/52shuku\.net/i.test(target) ? "Baca di 52shuku" : "Baca")) : "Baca", target, true);
+      addLink(/jjwxc\.net/i.test(target) ? "Baca di JJWXC" : (/52shuku\.net/i.test(target) ? "Baca di 52shuku" : "Baca"), target, true);
       const copy = node("button", "daily-link daily-copy", "Salin Tautan");
       copy.type = "button";
       copy.addEventListener("click", async function () {
@@ -121,7 +118,7 @@
 
   async function load() {
     try {
-      const response = await fetch("data/daily-picks.json?v=3");
+      const response = await fetch("data/daily-picks.json?v=jj1");
       if (!response.ok) throw new Error("HTTP " + response.status);
       data = await response.json();
       if (!data || !Array.isArray(data.days) || !data.days.length) throw new Error("Data tidak valid");
