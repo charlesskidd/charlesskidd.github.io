@@ -75,7 +75,7 @@
         a.rel = "noopener noreferrer";
         actions.append(a);
       }
-      addLink("Baca", target, true);
+      addLink(i === 2 ? (/jjwxc\.net/i.test(target) ? "Baca di JJWXC" : (/52shuku\.net/i.test(target) ? "Baca di 52shuku" : "Baca")) : "Baca", target, true);
       const copy = node("button", "daily-link daily-copy", "Salin Tautan");
       copy.type = "button";
       copy.addEventListener("click", async function () {
@@ -120,7 +120,7 @@
 
   async function load() {
     try {
-      const response = await fetch("data/daily-picks.json?v=2");
+      const response = await fetch("data/daily-picks.json?v=3");
       if (!response.ok) throw new Error("HTTP " + response.status);
       data = await response.json();
       if (!data || !Array.isArray(data.days) || !data.days.length) throw new Error("Data tidak valid");
