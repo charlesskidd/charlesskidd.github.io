@@ -36,6 +36,7 @@
 
     picks.forEach(function (item, i) {
       const type = types[i];
+      if (!type || type.key === "esai" || /^esai-/.test(item[0])) return;
       const id = item[0], title = item[1], author = item[2], summary = item[3];
       const card = node("div", "daily-card daily-" + type.key);
       card.dataset.type = type.key;
